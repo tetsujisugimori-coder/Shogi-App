@@ -3,13 +3,13 @@
 作成：2026-11-24 JST。Shogi-App [Issue #221](https://github.com/tetsujisugimori-coder/Shogi-App/issues/221)、[Draft PR #218](https://github.com/tetsujisugimori-coder/Shogi-App/pull/218)の**固定HEAD** `ad82e73a3f9d72f860a8f4df0e10f525cdc77a33` を参照する。比較基準main：`85d856b9bc6b7939977cdb2867f2cff3a84a9025`。本台帳の提出先は別の文書専用Draft PR #222。
 
 ## 集計
-- [基礎台帳TSV](dependency-ledger.tsv)の**228個の重複しないパス**に[W1専用CIの追加分類票](w1-ci-dependency-addendum.tsv)の `new_decision` を適用する。有効分類は **KEEP 171、REFERENCE 21、RESEARCH 0、UNDETERMINED 36**。基礎台帳に記載されたW1j 2件の旧分類は追加分類票で更新する。
+- [基礎台帳TSV](dependency-ledger.tsv)の**228個の重複しないパス**に[W1専用CIの追加分類票](w1-ci-dependency-addendum.tsv)の `new_decision` を適用する。有効分類は **KEEP 173、REFERENCE 42、RESEARCH 0、UNDETERMINED 13**。基礎台帳に記載されたW1j 2件の旧分類は追加分類票で更新する。
 - 診断テストのroot：**7ファイル**。v4の`source-provenance.json`が記録するソース：**99ファイル**。W1系制御/研究スクリプト・専用CI：**72ファイル**（根拠未確認のものを無理に移管判定しない）。
 - Git tree API `recursive=1` は `truncated=false`。99ソース・7テストの固定HEAD存在は確認。0件の台帳パスがGit tree上で不存在（詳細はTSV `MISSING_AT_FIXED_HEAD` を参照）。**この集計は全4,168変更ファイルの個別内容審査とは異なる**。
 
 ## 判定と検証水準
-- **KEEP**：7テストが直接用いる診断コード・共通棋譜基盤・将棋エンジン、再計算に必要な実測・入力、比較拒否を担う現行ゲート、W1専用CIの実行依存。v4統合テストが来歴照合で開く95ソースの現配置と、4ソースに対する履歴保存版gzipを保持する。製品ソースは主として既存mainのもの。
-- **REFERENCE**：v4当時のソース集合のうち直接実行依存のない比較資料、CI失敗を含む検証ログ、証拠の補足文書。**元保存先・Git履歴の保持が必要であり、削除/移動を承認した区分ではない**。
+- **KEEP**：7テストが直接用いる診断コード・共通棋譜基盤・将棋エンジン、再計算に必要な実測・入力、比較拒否を担う現行ゲート、W1専用CIの実行依存、単独W1i保全回帰の入口・検証器。v4統合テストが来歴照合で開く95ソースの現配置と、4ソースに対する履歴保存版gzipを保持する。製品ソースは主として既存mainのもの。
+- **REFERENCE**：v4当時のソース集合のうち直接実行依存のない比較資料、CI失敗を含む検証ログ、証拠の補足文書、固定版の過去手順・成果に対応する再現・監査用コード。**元保存先・Git履歴の保持が必要であり、削除/移動を承認した区分ではない**。
 - **RESEARCH**：Labが担当する汎用研究の区分。W1j合成署名契約と検証器の実体は既存W1専用CIの依存として `KEEP`。合成署名の研究課題はLab Issues #1〜#4で扱う。
 - **UNDETERMINED**：7テストへの明示的直接参照を認定できないW1の制御・観測・実験コード。役割調査・既存CIの呼出し・実行ゲート検証まで変更しない。
 - `git_blob_sha1` は固定Git treeに存在するGit blob IDであり**SHA-256ではない**。`v4_experiment_raw_sha256` / `v4_lf_sha256` はv4の既存`source-provenance.json`から転記した**保存記録値**。今回新しくSHA-256を再計算したとの主張はしない。`RECORDED_SHA256_NOT_REHASHED` と `TREE_ONLY` を区別する。旧4棋譜のSHA-256もv4 READMEの記録値。
@@ -24,7 +24,7 @@
 - `stage-w1d-probe.mjs`、`stage-w1e-probe.mjs`、`stage-w1f-probe.mjs` は検査が子プロセスで起動する。親・子モードで固定比較の拒否を、親モードで保護対象内への出力の拒否を確認する。
 - `stage-w1e-observation.mjs` は [W1e probe](https://github.com/tetsujisugimori-coder/Shogi-App/blob/ad82e73a3f9d72f860a8f4df0e10f525cdc77a33/scripts/stage-w1e-probe.mjs#L8-L12) と [W1f probe](https://github.com/tetsujisugimori-coder/Shogi-App/blob/ad82e73a3f9d72f860a8f4df0e10f525cdc77a33/scripts/stage-w1f-probe.mjs#L9-L13) の静的import先。Node.jsが停止判定の前に読み込む実行時依存で、拒否判定は `admitProbeTargets` が担う。
 
-分類根拠は Work Cloud で固定版のソースとGit blob IDを読み合わせた結果。残り36件は未判定。比較開始 `BLOCKED`、`permit=false`、正式旧0／新0を維持する。
+分類根拠は Work Cloud で固定版のソースとGit blob IDを読み合わせた結果。当時の残り36件は[個別審査](w1-remaining-review-20261204.md)で追補し、未判定13件とした。比較開始 `BLOCKED`、`permit=false`、正式旧0／新0を維持する。
 
 ## 7テストからの直接依存（コード監査）
 | テスト | Shogi-Appに残す直接参照の要点 | 保存された入力・出力 |
