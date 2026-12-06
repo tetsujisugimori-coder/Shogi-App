@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { analyzeTimeLimitedIterativeDeepeningAlphaBetaSearch } from '../domain/shogi/twoPlyAlphaBetaAi';
+import { tacticalPositions } from '../../scripts/benchmarks/tacticalPositions';
 import { fixtureSearch, fixtureStart } from '../../scripts/benchmarks/journalFixtures';
 import { JournalWriter } from '../../scripts/benchmarks/journalIO';
 import { aggregateJournals, runJournalGame } from '../../scripts/benchmarks/matchJournal';
@@ -32,6 +33,19 @@ describe('search observation classification', () => {
         exactRootCandidateCount: 1, attemptedStatistics: complete } };
     const result = { ...complete, ...details, resultSource, timedOut: true, depth: 0, completedDepth: 0, iterations: [] };
     expect(classifySearchOutcome({ kind: 'returned', result })).toEqual({ status: 'timeout', depth: null, score: null });
+  });
+
+  it('counts a genuine terminal evaluation as completion without a numeric difference score', () => {
+    const state = tacticalPositions().find(position => position.id === 'mixed-distance')!.state;
+    const result = analyzeTimeLimitedIterativeDeepeningAlphaBetaSearch(state, 1, 1000,
+      { pieceSafetyMode: 'legacy' }, () => 0, fixtureStart().conditions.options);
+    expect(result.selectedEvaluation).toBe(Infinity);
+    expect(classifySearchOutcome({ kind: 'returned', result }))
+      .toEqual({ status: 'completed', depth: 1, score: null, terminal: 'win' });
+    expect(classifySearchOutcome({ kind: 'returned', result: { ...result, rootLegalActionCount: 0 } }).status)
+      .toBe('invalid-result');
+    expect(classifySearchOutcome({ kind: 'returned', result: { ...result, rootLegalActionCount: 1 } }).status)
+      .toBe('invalid-result');
   });
 
   it('rejects terminal-tag substitution and a broken shallower pass', () => {
