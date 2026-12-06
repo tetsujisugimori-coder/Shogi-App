@@ -1,6 +1,7 @@
 import { cloneBoardState } from '../../src/domain/shogi/replay';
 import { applyDiagnosticAction, classify, traceExchange } from './gameBlunderDiagnosis';
-import { auditJournal } from './matchJournal';
+import { classifySearchOutcome } from './gameBlunderSearchOutcome';
+import { auditJournal, validateJournalSearch } from './matchJournal';
 
 /** Read a single audited move and its bounded recorded continuation. */
 export function reviewJournalMove(path: string, ply: number) {
@@ -20,12 +21,11 @@ export function reviewJournalMove(path: string, ply: number) {
   }
   const continuation = audit.moves.slice(ply, ply + 7).map(row => row.action);
   const trace = traceExchange(state, move.action, continuation);
-  const recordedSearch = {
-    resultSource: move.search.resultSource,
-    timedOut: move.search.timedOut,
-    completedDepth: move.search.completedDepth,
-    selectedEvaluation: move.search.selectedEvaluation,
-  };
+  const observation = move.search;
+  // The journal audit validates the concrete timed result. Assert the same contract
+  // for this move to narrow the generic self-play type before diagnosis.
+  validateJournalSearch(state, observation, audit.start);
+  const search = classifySearchOutcome({ kind: 'returned', result: observation });
   const labels = classify(state, trace, move.search.selectedEvaluation, null, move.action);
-  return { status: 'reviewed' as const, hash: audit.hash, ply, trace, recordedSearch, ...labels };
+  return { status: 'reviewed' as const, hash: audit.hash, ply, trace, search, ...labels };
 }

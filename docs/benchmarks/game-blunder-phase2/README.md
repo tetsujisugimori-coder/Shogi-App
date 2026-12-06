@@ -21,7 +21,7 @@
 | game-blunder-timeout-integration | Fixed、探索結果型、20261030観測JSONL | 歴史入力を使わず合成タイムアウトを検査 |
 | game-blunder-v4-journal-integration | v4 summarize、Investigation、Pilot、journalIO、matchJournal、観測・要約・来歴、4棋譜・先行2入力・99ソース（うち履歴gzip 4件） | 保存パスを含め固定版で保全 |
 
-入口は `reviewJournalMove(path, ply)`。既存 `auditJournal` が完全と認めた棋譜だけを合法再生して、指定手と最大6回の同一マスの交換を調べる。既存 `aggregateJournals` の集計とは棋譜SHA-256で突合する。破損・中断は診断へ進めない。棋譜内の探索要約には反復列がないため、記録値を返し、反復の照合済みとは扱わない。
+入口は `reviewJournalMove(path, ply)`。既存 `auditJournal` が完全と認めた棋譜だけを合法再生して、指定手と最大6回の同一マスの交換を調べる。既存 `aggregateJournals` の集計とは棋譜SHA-256で突合する。破損・中断は診断へ進めない。棋譜監査は保存された反復列も検査する。指定手の復元後、同じ探索契約で型を確認してから、完遂・期限・異常の判定につなぐ。
 
 `classifySearchOutcome` はフル探索結果の反復列、深さ、選択手、PV、有限スコアの整合を検査する。完遂、既完遂の後の期限切れ、完遂なしの期限切れ、終局、結果不整合、呼出し側が観測した異常終了を分ける。期限切れの部分根、失敗、不正結果の値は比較に採らない。診断ラベルは調査の手掛かりであり、有限の評価差だけで原因や悪手を確定しない。
 

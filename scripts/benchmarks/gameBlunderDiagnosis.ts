@@ -6,7 +6,9 @@ import { countSquareAttackersBy } from '../../src/domain/shogi/attacks';
 import { areLegalActionsEqual } from '../../src/domain/shogi/twoPlyAlphaBetaAi';
 
 export function applyDiagnosticAction(state: BoardState, action: LegalAction): BoardState {
-  const result = executeLegalAction(state, action, { proposer: 'local_ai' });
+  const legal = getLegalActions(state).find(candidate => areLegalActionsEqual(candidate, action));
+  if (!legal) throw new Error('Diagnostic action is illegal in the supplied position.');
+  const result = executeLegalAction(state, legal, { proposer: 'local_ai' });
   if (result.type !== 'applied') throw new Error('Diagnostic action is illegal in the supplied position.');
   return result.state;
 }

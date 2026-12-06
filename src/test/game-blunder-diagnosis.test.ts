@@ -11,6 +11,12 @@ const action=(state:ReturnType<typeof constructed>,fr:number,fc:number,tr:number
   if (!a) throw Error('fixture action missing'); return a;
 };
 describe('bounded recorded exchange (artificial fixtures)',()=>{
+  it('rejects a move whose actor disagrees with the legal action at those coordinates', () => {
+    const s = exchangePositions().find(p => p.id === 'exchange-chain')!.state;
+    const legal = action(s, 5, 4, 4, 4);
+    const player = legal.player === 'sente' ? 'gote' : 'sente';
+    expect(() => apply(s, { ...legal, player })).toThrow('Diagnostic action is illegal');
+  });
   it('traces legal recapture and promotion/hand material, without judging a sacrifice',()=>{
     const s=exchangePositions().find(p=>p.id==='exchange-chain')!.state;
     const first=action(s,5,4,4,4), s1=apply(s,first), second=action(s1,3,4,4,4), s2=apply(s1,second), third=action(s2,5,5,4,4);

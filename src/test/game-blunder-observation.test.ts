@@ -10,9 +10,9 @@ import { aggregateJournals, runJournalGame } from '../../scripts/benchmarks/matc
 import { classifySearchOutcome } from '../../scripts/benchmarks/gameBlunderSearchOutcome';
 import { reviewJournalMove } from '../../scripts/benchmarks/gameBlunderJournal';
 
-function completed() {
+function completed(depth = 1) {
   const start = fixtureStart();
-  return analyzeTimeLimitedIterativeDeepeningAlphaBetaSearch(start.initialState, 1, 1000,
+  return analyzeTimeLimitedIterativeDeepeningAlphaBetaSearch(start.initialState, depth, 1000,
     { pieceSafetyMode: 'legacy' }, () => 0, start.conditions.options);
 }
 
@@ -25,8 +25,24 @@ describe('search observation classification', () => {
   });
 
   it.each(['partial-root', 'fallback'] as const)('does not score a deadline at %s', resultSource => {
-    const result = { ...completed(), resultSource, timedOut: true, depth: 0, completedDepth: 0, iterations: [] };
+    const complete = completed();
+    const details = resultSource === 'fallback'
+      ? { selectedEvaluation: null, principalVariation: [] }
+      : { partialRoot: { candidateDepth: 1 as const, selectedRootOriginalIndex: 0, completedRootCandidateCount: 1,
+        exactRootCandidateCount: 1, attemptedStatistics: complete } };
+    const result = { ...complete, ...details, resultSource, timedOut: true, depth: 0, completedDepth: 0, iterations: [] };
     expect(classifySearchOutcome({ kind: 'returned', result })).toEqual({ status: 'timeout', depth: null, score: null });
+  });
+
+  it('rejects terminal-tag substitution and a broken shallower pass', () => {
+    const result = completed(2);
+    expect(classifySearchOutcome({ kind: 'returned', result }).status).toBe('completed');
+    expect(classifySearchOutcome({ kind: 'returned', result: { ...result, resultSource: 'ended-position' } }).status)
+      .toBe('invalid-result');
+    const [first, ...later] = result.iterations;
+    const iterations = [{ ...first, selectedAction: null, principalVariation: [], selectedEvaluation: Infinity }, ...later];
+    expect(classifySearchOutcome({ kind: 'returned', result: { ...result, iterations } }).status)
+      .toBe('invalid-result');
   });
 
   it('keeps execution failure separate from a returned invalid result or terminal observation', () => {
@@ -38,8 +54,8 @@ describe('search observation classification', () => {
       expect(classifySearchOutcome({ kind: 'returned', result: invalid }))
         .toEqual({ status: 'invalid-result', depth: null, score: null });
     }
-    expect(classifySearchOutcome({ kind: 'returned', result: { ...result, resultSource: 'ended-position',
-      completedDepth: 0, depth: 0, iterations: [], selectedAction: null, principalVariation: [] } }))
+    expect(classifySearchOutcome({ kind: 'returned', result: { ...result, resultSource: 'no-legal-actions',
+      rootLegalActionCount: 0, completedDepth: 0, depth: 0, iterations: [], selectedAction: null, principalVariation: [] } }))
       .toEqual({ status: 'terminal', depth: null, score: null });
   });
 });
@@ -71,7 +87,7 @@ describe('read-only audited journal diagnosis', () => {
     const aggregate = aggregateJournals([path, path]);
     expect(aggregate.counts).toMatchObject({ games: 1, complete: 1 });
     expect(reviewJournalMove(path, 2)).toMatchObject({
-      status: 'reviewed', ply: 2, hash: aggregate.games[0].hash, recordedSearch: { resultSource: 'completed-iteration', completedDepth: 1, timedOut: false },
+      status: 'reviewed', ply: 2, hash: aggregate.games[0].hash, search: { status: 'completed', depth: 1 },
     });
     expect(reviewJournalMove(path, 4)).toMatchObject({ status: 'missing-ply' });
     expect(() => reviewJournalMove(path, 0)).toThrow(RangeError);
