@@ -32,7 +32,8 @@ export function classifySearchOutcome(observation: SearchObservation): SearchOut
   if (r.terminalResult !== undefined || !Number.isSafeInteger(r.rootLegalActionCount) || r.rootLegalActionCount < 1) return invalid;
   if (r.resultSource === 'partial-root' || r.resultSource === 'fallback') {
     const validSelection = r.resultSource === 'partial-root'
-      ? r.partialRoot?.candidateDepth === 1 && hasSelectedLine && Number.isFinite(r.selectedEvaluation)
+      ? r.partialRoot?.candidateDepth === 1 && hasSelectedLine &&
+        getDisplayEvaluationBreakdown(r.evaluationBreakdown, r.selectedEvaluation) !== null
       : !r.partialRoot && r.selectedAction !== null && r.selectedEvaluation === null && r.principalVariation.length === 0;
     return r.timedOut && noCompletedPass && validSelection
       ? { status: 'timeout', depth: null, score: null }

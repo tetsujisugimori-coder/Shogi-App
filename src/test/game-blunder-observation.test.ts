@@ -42,6 +42,12 @@ describe('search observation classification', () => {
     expect(result.selectedEvaluation).toBe(Infinity);
     expect(classifySearchOutcome({ kind: 'returned', result }))
       .toEqual({ status: 'completed', depth: 1, score: null, terminal: 'win' });
+    let clockReads = 0;
+    const partial = analyzeTimeLimitedIterativeDeepeningAlphaBetaSearch(state, 1, 1000,
+      { pieceSafetyMode: 'legacy' }, () => clockReads++ < 6 ? 0 : 1000, fixtureStart().conditions.options);
+    expect(partial).toMatchObject({ resultSource: 'partial-root', selectedEvaluation: Infinity });
+    expect(classifySearchOutcome({ kind: 'returned', result: partial }))
+      .toEqual({ status: 'timeout', depth: null, score: null });
     expect(classifySearchOutcome({ kind: 'returned', result: { ...result, rootLegalActionCount: 0 } }).status)
       .toBe('invalid-result');
     expect(classifySearchOutcome({ kind: 'returned', result: { ...result, rootLegalActionCount: 1 } }).status)
