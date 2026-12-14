@@ -143,7 +143,7 @@ export function verifyReference(p:TacticalPosition, ref:Reference) {
   }
 }
 export type Result = AlphaBetaSearchResult | Timed;
-export function validateResult(p: TacticalPosition, c: Condition, r: Result) {
+export function validateResult(p: TacticalPosition, c: { depth: number; q: number; budget: number | null }, r: Result) {
   assert.ok(r && r.selectedAction); const legal = getLegalActions(p.state);
   assert.equal(r.rootLegalActionCount, legal.length);
   assert.ok(legal.some(a => json(a) === json(r.selectedAction)));
