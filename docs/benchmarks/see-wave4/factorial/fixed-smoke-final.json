@@ -1,0 +1,311 @@
+{
+  "kind": "fixed-source constructed-position capture-order smoke only (not search, not 240)",
+  "observationBoundary": "Fixed engine legal moves and SEE on a constructed board; this adapter is not the frozen full-search engine.",
+  "legalActions": 22,
+  "captures": [
+    {
+      "id": {
+        "kind": "move",
+        "player": "sente",
+        "from": {
+          "row": 1,
+          "col": 2
+        },
+        "to": {
+          "row": 0,
+          "col": 2
+        },
+        "pieceType": "pawn",
+        "promotion": "promote"
+      },
+      "see": 1200,
+      "materialRank": 1
+    },
+    {
+      "id": {
+        "kind": "move",
+        "player": "sente",
+        "from": {
+          "row": 4,
+          "col": 4
+        },
+        "to": {
+          "row": 4,
+          "col": 5
+        },
+        "pieceType": "rook",
+        "promotion": "none"
+      },
+      "see": 2000,
+      "materialRank": 0
+    }
+  ],
+  "orders": {
+    "F00": {
+      "seeCalls": 0,
+      "groups": [
+        [
+          {
+            "kind": "move",
+            "player": "sente",
+            "from": {
+              "row": 1,
+              "col": 2
+            },
+            "to": {
+              "row": 0,
+              "col": 2
+            },
+            "pieceType": "pawn",
+            "promotion": "promote"
+          }
+        ],
+        [
+          {
+            "kind": "move",
+            "player": "sente",
+            "from": {
+              "row": 4,
+              "col": 4
+            },
+            "to": {
+              "row": 4,
+              "col": 5
+            },
+            "pieceType": "rook",
+            "promotion": "none"
+          }
+        ]
+      ],
+      "captures": [
+        {
+          "kind": "move",
+          "player": "sente",
+          "from": {
+            "row": 1,
+            "col": 2
+          },
+          "to": {
+            "row": 0,
+            "col": 2
+          },
+          "pieceType": "pawn",
+          "promotion": "promote"
+        },
+        {
+          "kind": "move",
+          "player": "sente",
+          "from": {
+            "row": 4,
+            "col": 4
+          },
+          "to": {
+            "row": 4,
+            "col": 5
+          },
+          "pieceType": "rook",
+          "promotion": "none"
+        }
+      ]
+    },
+    "F10": {
+      "seeCalls": 0,
+      "groups": [
+        [
+          {
+            "kind": "move",
+            "player": "sente",
+            "from": {
+              "row": 1,
+              "col": 2
+            },
+            "to": {
+              "row": 0,
+              "col": 2
+            },
+            "pieceType": "pawn",
+            "promotion": "promote"
+          }
+        ],
+        [
+          {
+            "kind": "move",
+            "player": "sente",
+            "from": {
+              "row": 4,
+              "col": 4
+            },
+            "to": {
+              "row": 4,
+              "col": 5
+            },
+            "pieceType": "rook",
+            "promotion": "none"
+          }
+        ]
+      ],
+      "captures": [
+        {
+          "kind": "move",
+          "player": "sente",
+          "from": {
+            "row": 1,
+            "col": 2
+          },
+          "to": {
+            "row": 0,
+            "col": 2
+          },
+          "pieceType": "pawn",
+          "promotion": "promote"
+        },
+        {
+          "kind": "move",
+          "player": "sente",
+          "from": {
+            "row": 4,
+            "col": 4
+          },
+          "to": {
+            "row": 4,
+            "col": 5
+          },
+          "pieceType": "rook",
+          "promotion": "none"
+        }
+      ]
+    },
+    "F01": {
+      "seeCalls": 0,
+      "groups": [
+        [
+          {
+            "kind": "move",
+            "player": "sente",
+            "from": {
+              "row": 1,
+              "col": 2
+            },
+            "to": {
+              "row": 0,
+              "col": 2
+            },
+            "pieceType": "pawn",
+            "promotion": "promote"
+          },
+          {
+            "kind": "move",
+            "player": "sente",
+            "from": {
+              "row": 4,
+              "col": 4
+            },
+            "to": {
+              "row": 4,
+              "col": 5
+            },
+            "pieceType": "rook",
+            "promotion": "none"
+          }
+        ],
+        []
+      ],
+      "captures": [
+        {
+          "kind": "move",
+          "player": "sente",
+          "from": {
+            "row": 1,
+            "col": 2
+          },
+          "to": {
+            "row": 0,
+            "col": 2
+          },
+          "pieceType": "pawn",
+          "promotion": "promote"
+        },
+        {
+          "kind": "move",
+          "player": "sente",
+          "from": {
+            "row": 4,
+            "col": 4
+          },
+          "to": {
+            "row": 4,
+            "col": 5
+          },
+          "pieceType": "rook",
+          "promotion": "none"
+        }
+      ]
+    },
+    "F11": {
+      "seeCalls": 2,
+      "groups": [
+        [
+          {
+            "kind": "move",
+            "player": "sente",
+            "from": {
+              "row": 1,
+              "col": 2
+            },
+            "to": {
+              "row": 0,
+              "col": 2
+            },
+            "pieceType": "pawn",
+            "promotion": "promote"
+          },
+          {
+            "kind": "move",
+            "player": "sente",
+            "from": {
+              "row": 4,
+              "col": 4
+            },
+            "to": {
+              "row": 4,
+              "col": 5
+            },
+            "pieceType": "rook",
+            "promotion": "none"
+          }
+        ],
+        []
+      ],
+      "captures": [
+        {
+          "kind": "move",
+          "player": "sente",
+          "from": {
+            "row": 4,
+            "col": 4
+          },
+          "to": {
+            "row": 4,
+            "col": 5
+          },
+          "pieceType": "rook",
+          "promotion": "none"
+        },
+        {
+          "kind": "move",
+          "player": "sente",
+          "from": {
+            "row": 1,
+            "col": 2
+          },
+          "to": {
+            "row": 0,
+            "col": 2
+          },
+          "pieceType": "pawn",
+          "promotion": "promote"
+        }
+      ]
+    }
+  }
+}
