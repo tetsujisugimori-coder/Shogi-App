@@ -1,0 +1,20 @@
+{
+  "formal": {
+    "planned": 240,
+    "verified": 0,
+    "status": "HOLD",
+    "seeAdoption": "UNDETERMINED"
+  },
+  "source": {
+    "plan": "10abb414084b11dc515d6c02f2ef87826ecbb2fb1bb9c30e5ecad779e26dc3db",
+    "225": "4ff37873d085bc93c987a9e5d842d9cac0c6b872",
+    "226": "8582f5bcdbc6fc57d193e28b5bbc46486d2e5649"
+  },
+  "synthetic": {
+    "classification": "SYNTHETIC",
+    "checks": 5,
+    "passed": 5,
+    "evidenceId": "factorial-test-final",
+    "sha256": "1dae9a9cf4a0636fa4df4b6df5d72948bfc8d668263d92df9bec4d133c632fd1"
+  }
+}
