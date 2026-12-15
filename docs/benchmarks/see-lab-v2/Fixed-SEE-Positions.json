@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "planHash": "0185f146635c158d74064bf66985ce2923abb99f32e7ca1ef89e97f47cc8f595",
+  "source": {
+    "head": "dd2c882d6c718b9ea7cebbbc544d29c3b7ac91e0",
+    "tree": "ab43458caed7096c4ccb59261690018470f9aeec"
+  },
+  "identity": "FULL_STATE_MATCH_12_OF_12",
+  "presentation": "SFEN projection, not full state",
+  "positions": [
+    {
+      "id": "capture",
+      "sfen": "8k/9/9/9/4p4/4R4/9/9/8K b - 1",
+      "fixtureStateSha256": "56da28598ead60fd0f08abb2824e32e6371dd60fc163025e0d7d4ce3eb114f61",
+      "expectation": "capture the undefended pawn at (4,4) with the rook at (5,4)"
+    },
+    {
+      "id": "recapture",
+      "sfen": "8k/9/9/4g4/4p4/4R4/9/9/8K b - 1",
+      "fixtureStateSha256": "ddb9884c8dc00a6db1fb6119e13a847457a6f83b968e0f468d9b2ae8ead39801",
+      "expectation": "avoid the rook capture at (4,4) defended by a gold"
+    },
+    {
+      "id": "recapture-gote",
+      "sfen": "k8/9/9/4r4/4P4/4G4/9/9/K8 w - 1",
+      "fixtureStateSha256": "795e88afce6e03e10f1a8591062903b9fc33d962013c19a63c1b8a7a28bfbfd7",
+      "expectation": "avoid the same poisoned capture in the opposite orientation"
+    },
+    {
+      "id": "hirate-exchange",
+      "sfen": "lnsgkgsnl/1r5b1/2ppppppp/1p7/L8/9/1PPPPPPPP/1B5R1/1NSGKGSNL b Pp 7",
+      "fixtureStateSha256": "1560e46b92b5d2b5e4effdcf0677eea5d903f4588ca88451060b699c9e297097",
+      "expectation": "legal replay, hand and history preserved; no exact best-action oracle"
+    },
+    {
+      "id": "mate-sente",
+      "sfen": "4k4/4s4/1B1GR2B1/9/9/9/9/9/4K4 b - 1",
+      "fixtureStateSha256": "7b4c1d4a7ca527910a6890cea96934084e7b4a63ef7e1bc73f6379454c660242",
+      "expectation": "one-ply checkmate for sente"
+    },
+    {
+      "id": "mate-gote",
+      "sfen": "4k4/9/9/9/9/9/1b2rg1b1/4S4/4K4 w - 1",
+      "fixtureStateSha256": "1122eca56150a79f5653de3c8999fd3f06638ba23814903a39ec90a133dde7fc",
+      "expectation": "one-ply checkmate for gote"
+    },
+    {
+      "id": "mate-three",
+      "sfen": "k8/9/1K7/G8/9/9/9/9/9 b - 1",
+      "fixtureStateSha256": "2167ba645de3971e53a12422a75f48abb5097bde65a3222afc6a7187357024d9",
+      "expectation": "three-ply checkmate when the result reaches depth 3"
+    },
+    {
+      "id": "mixed-distance",
+      "sfen": "k8/9/GK7/2G6/9/9/9/9/9 b - 1",
+      "fixtureStateSha256": "b418b9d979dfba87dce4a45ade0ea109b6f3ab6308a08bb4bf15514d43189e02",
+      "expectation": "one-ply checkmate preferred over longer winning lines"
+    },
+    {
+      "id": "evasion",
+      "sfen": "8k/9/9/9/4r4/9/9/9/4K4 b - 1",
+      "fixtureStateSha256": "2ec207a2e66fe4453c6ad3d9bbdb72124c38a2fd832605f3a7d0c1b32492da7f",
+      "expectation": "the selected action resolves check"
+    },
+    {
+      "id": "single-evasion",
+      "sfen": "9/9/9/9/9/9/6k1r/9/8K b - 1",
+      "fixtureStateSha256": "5a0a66e67e704e472d74164c1e90953f5b7577266fd9e91b1518c9540b4c141c",
+      "expectation": "the sole legal evasion"
+    },
+    {
+      "id": "single-evasion-gote",
+      "sfen": "k8/9/R1K6/9/9/9/9/9/9 w - 1",
+      "fixtureStateSha256": "e51c553920316183fbe5d28c339fef7829328bbefbeac038e6d5eb6c5b1a6692",
+      "expectation": "the sole legal evasion in the opposite orientation"
+    },
+    {
+      "id": "non-root-multiple-captures",
+      "sfen": "2s5k/2P6/P8/9/4Rr3/9/9/9/8K b - 1",
+      "fixtureStateSha256": "9f2d02ff7aab8ef29dc2c526996a4cd9d50efb5ccee7d0003f3ba07184338d0c",
+      "expectation": "legal PV; no exact best-action oracle for this SEE exposure fixture"
+    }
+  ]
+}
